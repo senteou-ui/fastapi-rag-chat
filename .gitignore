@@ -1,0 +1,19 @@
+# 密钥和本地配置
+.env
+
+# Python 虚拟环境和缓存
+.venv/
+__pycache__/
+*.pyc
+
+# PyCharm 本地配置
+.idea/
+
+# ChromaDB 本地数据
+chroma_data/
+chroma_data_demo2/
+chroma_test/
+
+# 本地测试和旧学习文件
+chroma_probe/
+fastapi_learning.py
