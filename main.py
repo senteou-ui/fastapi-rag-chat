@@ -1,7 +1,7 @@
 import pymysql
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-
+from services.learning_service import get_learning_summary
 from database import get_connection
 from schemas import ChatRequest, RAGChatRequest, RAGSearchRequest
 from services.chat_service import (
@@ -151,3 +151,7 @@ def rag_chat(request: RAGChatRequest):
         "retrieved_documents": documents,
         "answer": answer
     }
+
+@app.get("/learning-summary/{user_id}")
+def learning_summary(user_id: int):
+    return get_learning_summary(user_id)
