@@ -14,3 +14,8 @@ class RAGChatRequest(BaseModel):
     user_id: int
     question: str
     keyword: str
+
+class LearningAssistantRequest(BaseModel):
+    user_id: int
+    question: str
+    keyword: str = ""
