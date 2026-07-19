@@ -15,8 +15,8 @@ from services.chat_service import (
     save_message,
 )
 from services.learning_service import (
-    ask_learning_assistant,
     get_learning_summary,
+    run_real_learning_agent,
 )
 from services.rag_service import (
     generate_rag_answer,
@@ -161,14 +161,15 @@ def rag_chat(request: RAGChatRequest):
         "answer": answer
     }
 
+
 @app.get("/learning-summary/{user_id}")
 def learning_summary(user_id: int):
     return get_learning_summary(user_id)
 
+
 @app.post("/learning-assistant")
 def learning_assistant(request: LearningAssistantRequest):
-    return ask_learning_assistant(
+    return run_real_learning_agent(
         user_id=request.user_id,
-        question=request.question,
-        keyword=request.keyword
+        question=request.question
     )
