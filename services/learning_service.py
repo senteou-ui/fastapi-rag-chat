@@ -7,9 +7,8 @@ from dotenv import load_dotenv
 from fastapi import HTTPException
 
 from database import get_connection
-from services.chat_service import get_ai_client
 from services.rag_service import search_document_chunks
-
+from services.chat_service import get_ai_client, get_recent_chat_history
 
 load_dotenv(
     Path(__file__).resolve().parent.parent / ".env",
@@ -112,12 +111,22 @@ def execute_tool(tool_name: str, arguments: dict, user_id: int):
 
 
 def run_real_learning_agent(user_id: int, question: str):
+    history = get_recent_chat_history(user_id)
+
     input_items = [
+        {
+            "role": message["role"],
+            "content": message["content"]
+        }
+        for message in history
+    ]
+
+    input_items.append(
         {
             "role": "user",
             "content": question
         }
-    ]
+    )
 
     tool_names = []
 

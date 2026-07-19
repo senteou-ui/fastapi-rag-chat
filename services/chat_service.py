@@ -87,3 +87,33 @@ def get_chat_history(user_id: int):
     finally:
         if connection:
             connection.close()
+
+def get_recent_chat_history(user_id: int, limit: int = 6):
+    connection = None
+
+    try:
+        connection = get_connection()
+
+        with connection.cursor() as cursor:
+            sql = """
+                SELECT role, content, created_at
+                FROM chat_messages
+                WHERE user_id = %s
+                ORDER BY id DESC
+                LIMIT %s
+            """
+
+            cursor.execute(sql, (user_id, limit))
+            messages = cursor.fetchall()
+
+        return list(reversed(messages))
+
+    except pymysql.MySQLError as error:
+        raise HTTPException(
+            status_code=500,
+            detail=f"查询最近聊天记录失败：{error}"
+        ) from error
+
+    finally:
+        if connection:
+            connection.close()

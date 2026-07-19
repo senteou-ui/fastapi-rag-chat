@@ -12,6 +12,7 @@ from schemas import (
 from services.chat_service import (
     generate_answer,
     get_chat_history,
+    get_recent_chat_history,
     save_message,
 )
 from services.learning_service import (
@@ -169,7 +170,20 @@ def learning_summary(user_id: int):
 
 @app.post("/learning-assistant")
 def learning_assistant(request: LearningAssistantRequest):
-    return run_real_learning_agent(
+    result = run_real_learning_agent(
         user_id=request.user_id,
         question=request.question
     )
+
+    save_message(request.user_id, "user", request.question)
+    save_message(request.user_id, "assistant", result["answer"])
+
+    return result
+
+
+@app.get("/chat/{user_id}/recent")
+def recent_chat_history(user_id: int):
+    return {
+        "user_id": user_id,
+        "messages": get_recent_chat_history(user_id)
+    }
